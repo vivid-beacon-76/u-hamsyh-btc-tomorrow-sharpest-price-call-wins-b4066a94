@@ -18,9 +18,12 @@ EXPECTED = (
 
 def run():
     assert TEXT == EXPECTED, "output drifted from target"
-    makedirs(dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as handle:
-        handle.write(TEXT + "\n")
+    try:
+        makedirs(dirname(OUT), exist_ok=True)
+        with open(OUT, "w", encoding="utf-8") as handle:
+            handle.write(TEXT + "\n")
+    except OSError:
+        pass
     print(TEXT)
 
 
